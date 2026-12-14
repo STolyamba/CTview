@@ -4,31 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0B0C0E">
-<title>PACS Workstation · DICOM Viewer (CT / MR / MPR / 3D)</title>
+<meta name="theme-color" content="#000000">
+<title>PACSHUB · HD DICOM Viewer (CT / MR / MPR / 3D)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dicom-parser@1.8.21/dist/dicomParser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/daikon@1.2.46/release/current/daikon-min.min.js"></script>
 <style>
 :root {
-  --bg: #040405;
-  --chrome-0: #0C0D10;
-  --chrome-1: #131519;
-  --chrome-2: #1B1E24;
-  --chrome-3: #242830;
-  --line: #272B34;
-  --line-hi: #3A404D;
-  --fg: #ECEEF2;
-  --fg-2: #A0A7B5;
-  --fg-3: #687080;
-  --accent: #E5A93C;
-  --accent-dim: rgba(229, 169, 60, 0.14);
-  --accent-border: rgba(229, 169, 60, 0.55);
+  --bg: #000000;
+  --chrome-0: #0B0B0B;
+  --chrome-1: #151515;
+  --chrome-2: #1F1F1F;
+  --chrome-3: #292929;
+  --line: #282828;
+  --line-hi: #404040;
+  --fg: #FFFFFF;
+  --fg-2: #B5B5B5;
+  --fg-3: #7A7A7A;
+  --accent: #FF9000;
+  --accent-dim: rgba(255, 144, 0, 0.16);
+  --accent-border: rgba(255, 144, 0, 0.65);
   --teal: #38BDF8;
   --ok: #34D399;
-  --danger: #F87171;
-  --hud-fg: #D5DBE6;
-  --hud-dim: #8C96A8;
+  --danger: #FF4D4F;
+  --hud-fg: #E6E6E6;
+  --hud-dim: #969696;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -61,8 +61,9 @@ button, select, input { font-family: inherit; color: inherit; }
   background: var(--accent-dim); border-radius: 4px;
   display: flex; align-items: center; justify-content: center; color: var(--accent);
 }
-.brand-name { font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg); line-height: 1.1; }
-.brand-tag { font-size: 10px; color: var(--fg-3); font-family: var(--mono); letter-spacing: 0.02em; }
+.brand-name { font-weight: 800; font-size: 14px; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.1; display: inline-flex; align-items: center; gap: 3px; }
+.brand-pill { background: var(--accent); color: #000000; padding: 1px 5px; border-radius: 4px; font-weight: 900; letter-spacing: 0.01em; }
+.brand-tag { font-size: 9.5px; color: var(--fg-3); font-family: var(--mono); letter-spacing: 0.03em; margin-top: 1px; }
 
 .tool-cluster { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
 .tool-group {
@@ -83,17 +84,17 @@ button, select, input { font-family: inherit; color: inherit; }
 .tbtn:hover { background: var(--chrome-2); color: var(--fg); }
 .tbtn.active {
   background: var(--chrome-3); color: var(--accent);
-  border-color: rgba(229, 169, 60, 0.32);
+  border-color: rgba(255, 144, 0, 0.42);
 }
 .tbtn.active::after {
   content: ""; position: absolute; left: 5px; right: 5px; bottom: 0; height: 2px;
   background: var(--accent); border-radius: 1px;
 }
 .tbtn.open-disk {
-  background: var(--accent); color: #0B0C0E; font-weight: 700; border-radius: 4px;
+  background: var(--accent); color: #000000; font-weight: 800; border-radius: 4px;
   padding: 0 11px;
 }
-.tbtn.open-disk:hover { background: #F0B84D; color: #050506; }
+.tbtn.open-disk:hover { background: #FFA31A; color: #000000; }
 .tbtn.standout {
   border: 1px solid var(--line); background: var(--chrome-1); border-radius: 4px;
 }
@@ -157,18 +158,18 @@ button, select, input { font-family: inherit; color: inherit; }
 }
 .series-card:hover { border-color: var(--line-hi); background: var(--chrome-2); }
 .series-card.active {
-  border-color: var(--accent); background: #191713;
-  box-shadow: inset 2px 0 0 var(--accent);
+  border-color: var(--accent); background: #1B1307;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 .series-thumb {
-  width: 54px; height: 54px; border-radius: 2px; background: #000;
-  border: 1px solid #2A2E37; flex-shrink: 0; overflow: hidden; position: relative;
+  width: 54px; height: 54px; border-radius: 3px; background: #000;
+  border: 1px solid #2E2E2E; flex-shrink: 0; overflow: hidden; position: relative;
 }
 .series-thumb canvas { width: 100%; height: 100%; display: block; }
 .series-mod-chip {
   position: absolute; top: 2px; left: 2px;
-  font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 0 4px;
-  background: rgba(12, 13, 16, 0.85); color: var(--accent); border: 1px solid rgba(229,169,60,0.35);
+  font-family: var(--mono); font-size: 9px; font-weight: 800; padding: 0 4px; border-radius: 2px;
+  background: var(--accent); color: #000000;
 }
 .series-mod-chip.mr { color: #38BDF8; border-color: rgba(56,189,248,0.4); }
 .series-info { min-width: 0; flex: 1; }
@@ -234,7 +235,7 @@ button, select, input { font-family: inherit; color: inherit; }
 }
 .viewport.focused::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  border: 1px solid rgba(229, 169, 60, 0.55);
+  border: 1px solid rgba(255, 144, 0, 0.65);
 }
 .viewport canvas { display: block; width: 100%; height: 100%; }
 
@@ -244,7 +245,7 @@ button, select, input { font-family: inherit; color: inherit; }
 }
 .stage.mode-mpr .vp-axial .plane-indicator { opacity: 1; background: #38BDF8; }
 .stage.mode-mpr .vp-coronal .plane-indicator { opacity: 1; background: #34D399; }
-.stage.mode-mpr .vp-sagittal .plane-indicator { opacity: 1; background: #E5A93C; }
+.stage.mode-mpr .vp-sagittal .plane-indicator { opacity: 1; background: #FF9000; }
 
 /* PACS Technical Corner Overlays */
 .hud-corner {
@@ -298,15 +299,16 @@ button, select, input { font-family: inherit; color: inherit; }
 /* Clean Clinical Empty Stage */
 .empty-stage {
   position: absolute; inset: 0; z-index: 12;
-  background: radial-gradient(circle at 50% 44%, #111318 0%, #050507 70%);
+  background: radial-gradient(circle at 50% 44%, #17120A 0%, #000000 72%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 24px; gap: 14px;
 }
 .empty-stage.hidden { display: none !important; }
 .empty-box {
-  border: 1px dashed var(--line-hi); background: rgba(19, 21, 25, 0.72);
+  border: 1px dashed var(--accent-border); background: rgba(18, 18, 18, 0.88);
   border-radius: 8px; padding: 34px 40px; max-width: 480px; width: 100%;
   display: flex; flex-direction: column; align-items: center; gap: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
 }
 .empty-icon {
   width: 50px; height: 50px; border-radius: 8px;
@@ -389,8 +391,8 @@ button, select, input { font-family: inherit; color: inherit; }
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
         </div>
         <div>
-          <div class="brand-name">XERO · PACS</div>
-          <div class="brand-tag" id="statusSub">CT · MR · ZERO-UPLOAD</div>
+          <div class="brand-name">PACS<span class="brand-pill">HUB</span></div>
+          <div class="brand-tag" id="statusSub">HD · CT / MR · LOCAL</div>
         </div>
       </div>
 
@@ -470,6 +472,10 @@ button, select, input { font-family: inherit; color: inherit; }
       </select>
 
       <div class="tool-group">
+        <button class="tbtn active" id="btnSharpen" title="Фильтр чёткости контуров (Unsharp Mask HD)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>
+          <span>HD</span>
+        </button>
         <button class="tbtn" id="btnInvert" title="Инверсия шкалы (Негатив)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 3l18 18"/><path d="M12 3h9v18" fill="currentColor" opacity="0.25"/></svg>
         </button>
@@ -484,7 +490,7 @@ button, select, input { font-family: inherit; color: inherit; }
 
     <!-- System / Privacy / Export -->
     <div class="tool-group">
-      <button class="tbtn active" id="btnLowRam" title="Оптимизация кэша и буферов под слабые рабочие ПК">
+      <button class="tbtn" id="btnLowRam" title="Сжатие кэша и буферов под слабые рабочие ПК (снижает разрешение MPR)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
         <span>Eco-RAM</span>
       </button>
@@ -515,8 +521,8 @@ button, select, input { font-family: inherit; color: inherit; }
       <span class="ws-tag amber">Ортогональный MPR</span>
       <label>Алгоритм слоя:</label>
       <select class="tsel" id="mprModeSel">
-        <option value="thin">Тонкий срез (1 воксель)</option>
-        <option value="mip" selected>MIP (проекция макс. интенсивности)</option>
+        <option value="thin" selected>Тонкий срез (макс. чёткость)</option>
+        <option value="mip">MIP (проекция макс. интенсивности)</option>
         <option value="avg">Average (усреднение шума)</option>
       </select>
       <label>Толщина Slab: <strong id="mprSlabVal" style="color:var(--accent);font-family:var(--mono);">10 мм</strong></label>
@@ -549,8 +555,8 @@ button, select, input { font-family: inherit; color: inherit; }
           <input type="checkbox" id="chkStoneHighlight" checked> Выделить камни (&gt; 480 HU)
         </label>
         <select class="tsel" id="qual3DSel">
-          <option value="fast" selected>Быстро (слабый ПК)</option>
-          <option value="high">Полная сетка</option>
+          <option value="fast">Быстро (слабый ПК)</option>
+          <option value="high" selected>Полная сетка (HD)</option>
         </select>
         <button class="tbtn open-disk" id="btnRebuild3D" style="height:25px;padding:0 9px;">Применить</button>
       </span>
@@ -688,7 +694,7 @@ button, select, input { font-family: inherit; color: inherit; }
 
 <!-- Drag & Drop Overlay -->
 <div class="drop-overlay hidden" id="dropOverlay">
-  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E5A93C" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FF9000" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
   <div style="font-size:15px;font-weight:700;letter-spacing:0.02em;color:var(--fg);">Перетащите папку с КТ / МРТ диска или DICOM-файлы</div>
   <div style="font-size:12px;color:var(--fg-2);font-family:var(--mono);">Быстрое индексное чтение заголовков (64 KB/файл) без зависания браузера</div>
 </div>
@@ -726,7 +732,8 @@ button, select, input { font-family: inherit; color: inherit; }
     compareSeriesIdx: 1,
     layout: "2d",         // '2d' | 'compare' | 'mpr' | '3d'
     tool: "scroll",       // 'scroll' | 'wl' | 'pan' | 'zoom' | 'length' | 'roi'
-    lowRamMode: true,
+    lowRamMode: false,
+    sharpen: true,
     anonymize: false,
     invert: false,
     wl: 50,
@@ -745,7 +752,7 @@ button, select, input { font-family: inherit; color: inherit; }
     focusedVp: 0,
 
     mprCross: [112, 112, 52],
-    mprMode: "mip",
+    mprMode: "thin",
     mprSlabMm: 10,
     showCrosshair: true,
     mprMaxVp: null,       // null | 0 | 1 | 2 (full-screen single MPR projection toggle)
@@ -753,7 +760,7 @@ button, select, input { font-family: inherit; color: inherit; }
     mode3D: "iso",
     isoThreshold: 240,
     stoneHighlight: true,
-    qual3D: "fast"
+    qual3D: "high"
   };
 
   const offCanvases = [document.createElement("canvas"), document.createElement("canvas"), document.createElement("canvas")];
@@ -1318,7 +1325,7 @@ button, select, input { font-family: inherit; color: inherit; }
   // ==================== ON-DEMAND 3D VOLUME BUILDER ====================
   async function ensureSeriesVolume(series) {
     if (series.volume) {
-      const wantSub = (state.lowRamMode && series.cols >= 384 && series.slices.length > 160) ? 2 : 1;
+      const wantSub = (state.lowRamMode && series.cols >= 384 && series.slices.length > 450) ? 2 : 1;
       if (series.volume.sub === wantSub) return series.volume;
     }
     if (series.slices.length < 3) {
@@ -1326,7 +1333,7 @@ button, select, input { font-family: inherit; color: inherit; }
       return null;
     }
 
-    const sub = (state.lowRamMode && series.cols >= 384 && series.slices.length > 160) ? 2 : 1;
+    const sub = (state.lowRamMode && series.cols >= 384 && series.slices.length > 450) ? 2 : 1;
     const nx = Math.floor(series.cols / sub);
     const ny = Math.floor(series.rows / sub);
     const nz = series.slices.length;
@@ -1499,8 +1506,10 @@ button, select, input { font-family: inherit; color: inherit; }
     const rect = canvas.parentElement.getBoundingClientRect();
     const cw = Math.max(10, Math.floor(rect.width));
     const ch = Math.max(10, Math.floor(rect.height));
-    if (canvas.width !== cw || canvas.height !== ch) {
-      canvas.width = cw; canvas.height = ch;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw; canvas.height = ph;
     }
 
     const vp = state.vps[vpIdx];
@@ -1553,34 +1562,58 @@ button, select, input { font-family: inherit; color: inherit; }
     const low = state.wl - state.ww * 0.5;
     const invW = 255 / Math.max(1, state.ww);
     const inv = state.invert;
+    const doSharp = state.sharpen && imgW >= 64 && imgH >= 64;
 
-    for (let i = 0; i < nPix; i++) {
-      let g = (pixBuf[i] - low) * invW;
-      if (g <= 0) g = 0;
-      else if (g >= 255) g = 255;
-      else g = g | 0;
-      if (inv) g = 255 - g;
-      const p4 = i << 2;
-      rgba[p4] = g; rgba[p4 + 1] = g; rgba[p4 + 2] = g; rgba[p4 + 3] = 255;
+    if (doSharp) {
+      // Fast 4-neighbor clinical unsharp mask (strength 0.36) for crisp bone/parenchyma edges
+      const k = 0.36;
+      for (let y = 0; y < imgH; y++) {
+        const yOff = y * imgW;
+        const yUp = (y > 0 ? y - 1 : 0) * imgW;
+        const yDn = (y < imgH - 1 ? y + 1 : imgH - 1) * imgW;
+        for (let x = 0; x < imgW; x++) {
+          const i = yOff + x;
+          const c = pixBuf[i];
+          const avg = (pixBuf[yUp + x] + pixBuf[yDn + x] + pixBuf[yOff + (x > 0 ? x - 1 : 0)] + pixBuf[yOff + (x < imgW - 1 ? x + 1 : imgW - 1)]) * 0.25;
+          let g = (c + k * (c - avg) - low) * invW;
+          if (g <= 0) g = 0;
+          else if (g >= 255) g = 255;
+          else g = (g + 0.5) | 0;
+          if (inv) g = 255 - g;
+          const p4 = i << 2;
+          rgba[p4] = g; rgba[p4 + 1] = g; rgba[p4 + 2] = g; rgba[p4 + 3] = 255;
+        }
+      }
+    } else {
+      for (let i = 0; i < nPix; i++) {
+        let g = (pixBuf[i] - low) * invW;
+        if (g <= 0) g = 0;
+        else if (g >= 255) g = 255;
+        else g = (g + 0.5) | 0;
+        if (inv) g = 255 - g;
+        const p4 = i << 2;
+        rgba[p4] = g; rgba[p4 + 1] = g; rgba[p4 + 2] = g; rgba[p4 + 3] = 255;
+      }
     }
     offC.getContext("2d").putImageData(offImageData[vpIdx], 0, 0);
 
     const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, cw, ch);
 
     const tf = getViewportTransform(vpIdx, imgW, imgH, psX, psY, cw, ch);
     vp._tf = tf;
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "medium";
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(offC, tf.left, tf.top, tf.drawW, tf.drawH);
 
     // MPR Synchronized Crosshairs (with central gap reticle like Sectra/RadiAnt!)
     if (state.layout === "mpr" && state.showCrosshair && series.volume) {
       const [cx, cy, cz] = state.mprCross;
       let hx, hy, colorH, colorV;
-      if (vpIdx === 0) { hx = cx + 0.5; hy = cy + 0.5; colorH = "#34D399"; colorV = "#E5A93C"; }
-      else if (vpIdx === 1) { hx = cx + 0.5; hy = cz + 0.5; colorH = "#38BDF8"; colorV = "#E5A93C"; }
+      if (vpIdx === 0) { hx = cx + 0.5; hy = cy + 0.5; colorH = "#34D399"; colorV = "#FF9000"; }
+      else if (vpIdx === 1) { hx = cx + 0.5; hy = cz + 0.5; colorH = "#38BDF8"; colorV = "#FF9000"; }
       else { hx = cy + 0.5; hy = cz + 0.5; colorH = "#38BDF8"; colorV = "#34D399"; }
 
       const sx = tf.left + hx * tf.scaleX;
@@ -1607,7 +1640,7 @@ button, select, input { font-family: inherit; color: inherit; }
 
     const mKey = state.layout === "mpr" ? ("mpr_" + vpIdx + "_" + sliceDisplayIdx) : (series.id + "_" + vp.sliceIdx);
     const list = vp.measurements[mKey] || [];
-    drawMeasurements(ctx, list, tf, pixBuf, imgW, imgH, psX, psY, uLbl);
+    drawMeasurements(ctx, list, tf, pixBuf, imgW, imgH, psX, psY, uLbl, cw, ch);
 
     // PACS Technical Corner Overlays
     const pName = state.anonymize ? "ANONYMIZED" : (series.patientName || "PATIENT");
@@ -1694,7 +1727,7 @@ button, select, input { font-family: inherit; color: inherit; }
     };
   }
 
-  function drawMeasurements(ctx, list, tf, buf, imgW, imgH, psX, psY, uLbl) {
+  function drawMeasurements(ctx, list, tf, buf, imgW, imgH, psX, psY, uLbl, cw, ch) {
     if (!list.length) return;
     ctx.save();
     ctx.font = "600 11.5px JetBrains Mono, monospace";
@@ -1704,7 +1737,7 @@ button, select, input { font-family: inherit; color: inherit; }
 
       if (m.type === "length") {
         const distMm = Math.hypot((m.x1 - m.x0) * psX, (m.y1 - m.y0) * psY);
-        ctx.strokeStyle = "#E5A93C";
+        ctx.strokeStyle = "#FF9000";
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(sx1, sy1); ctx.stroke();
 
@@ -1715,7 +1748,7 @@ button, select, input { font-family: inherit; color: inherit; }
         ctx.moveTo(sx1 - s, sy1); ctx.lineTo(sx1 + s, sy1); ctx.moveTo(sx1, sy1 - s); ctx.lineTo(sx1, sy1 + s);
         ctx.stroke();
 
-        drawHudTag(ctx, (sx0 + sx1) * 0.5 + 7, (sy0 + sy1) * 0.5 - 8, distMm.toFixed(1) + " mm", "#E5A93C");
+        drawHudTag(ctx, (sx0 + sx1) * 0.5 + 7, (sy0 + sy1) * 0.5 - 8, distMm.toFixed(1) + " mm", "#FF9000", cw, ch);
       } else if (m.type === "roi") {
         const stats = computeRoiStats(buf, imgW, imgH, psX, psY, m.x0, m.y0, m.x1, m.y1);
         ctx.strokeStyle = "#34D399";
@@ -1725,7 +1758,7 @@ button, select, input { font-family: inherit; color: inherit; }
           ctx.moveTo(sx0 - 5, sy0); ctx.lineTo(sx0 + 5, sy0);
           ctx.moveTo(sx0, sy0 - 5); ctx.lineTo(sx0, sy0 + 5);
           ctx.stroke();
-          drawHudTag(ctx, sx0 + 8, sy0 - 8, `${stats.mean} ${uLbl}`, "#34D399");
+          drawHudTag(ctx, sx0 + 8, sy0 - 8, `${stats.mean} ${uLbl}`, "#34D399", cw, ch);
         } else {
           const cx = (sx0 + sx1) * 0.5, cy = (sy0 + sy1) * 0.5;
           const rx = Math.abs(sx1 - sx0) * 0.5, ry = Math.abs(sy1 - sy0) * 0.5;
@@ -1733,18 +1766,18 @@ button, select, input { font-family: inherit; color: inherit; }
           ctx.ellipse(cx, cy, Math.max(2, rx), Math.max(2, ry), 0, 0, Math.PI * 2);
           ctx.stroke();
           const lbl = `Mean ${stats.mean} ${uLbl} (SD ${stats.sd}) · Max ${stats.max} · ${stats.areaMm2} mm²`;
-          drawHudTag(ctx, cx + rx + 6, cy, lbl, "#34D399");
+          drawHudTag(ctx, cx + rx + 6, cy, lbl, "#34D399", cw, ch);
         }
       }
     }
     ctx.restore();
   }
 
-  function drawHudTag(ctx, x, y, text, color) {
+  function drawHudTag(ctx, x, y, text, color, cw, ch) {
     const pad = 5;
     const w = ctx.measureText(text).width + pad * 2;
-    const bx = Math.max(4, Math.min(ctx.canvas.width - w - 4, x));
-    const by = Math.max(18, Math.min(ctx.canvas.height - 8, y));
+    const bx = Math.max(4, Math.min(cw - w - 4, x));
+    const by = Math.max(18, Math.min(ch - 8, y));
     ctx.fillStyle = "rgba(8, 9, 12, 0.88)";
     ctx.fillRect(bx, by - 13, w, 18);
     ctx.strokeStyle = color;
@@ -1906,10 +1939,10 @@ button, select, input { font-family: inherit; color: inherit; }
   }
 
   function buildMipRaymarchMesh(vol, isMr) {
-    const stepXY = vol.nx > 160 ? 2 : 1;
+    const stepXY = (state.lowRamMode && vol.nx > 160) ? 2 : (vol.nx > 320 ? 2 : 1);
     const nx = Math.floor(vol.nx / stepXY);
     const ny = Math.floor(vol.ny / stepXY);
-    const maxSlices = Math.min(vol.nz, 144);
+    const maxSlices = Math.min(vol.nz, state.lowRamMode ? 144 : 225);
     const zRatio = vol.nz / maxSlices;
 
     const colsAtlas = Math.ceil(Math.sqrt(maxSlices));
@@ -1998,7 +2031,7 @@ button, select, input { font-family: inherit; color: inherit; }
           float tFar = min(tmaxV.x, min(tmaxV.y, tmaxV.z));
           if (tFar <= tNear) discard;
 
-          const int STEPS = 110;
+          const int STEPS = 160;
           float dt = (tFar - tNear) / float(STEPS);
           float maxVal = 0.0;
           float t = tNear;
@@ -2008,7 +2041,7 @@ button, select, input { font-family: inherit; color: inherit; }
             t += dt;
           }
           float intensity = smoothstep(0.14, 0.92, maxVal);
-          vec3 col = mix(vec3(0.84, 0.87, 0.92) * intensity, vec3(0.98, 0.84, 0.52), smoothstep(0.78, 0.98, maxVal));
+          vec3 col = mix(vec3(0.88, 0.88, 0.90) * intensity, vec3(1.0, 0.56, 0.0), smoothstep(0.78, 0.98, maxVal));
           gl_FragColor = vec4(col, clamp(intensity * 1.15, 0.0, 1.0));
         }
       `
@@ -2023,7 +2056,7 @@ button, select, input { font-family: inherit; color: inherit; }
     const h = Math.max(200, mount.clientHeight || 480);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030304);
+    scene.background = new THREE.Color(0x000000);
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 1, 5000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -2145,7 +2178,7 @@ button, select, input { font-family: inherit; color: inherit; }
         stoneTris = stRes.triCount;
         if (stoneTris > 0) {
           threeCtx.rootGroup.add(new THREE.Mesh(stRes.geom, new THREE.MeshPhongMaterial({
-            color: 0xF5B038, emissive: 0x6E3B08, specular: 0xFFFFFF, shininess: 80, side: THREE.DoubleSide
+            color: 0xFF9000, emissive: 0x7A3E00, specular: 0xFFFFFF, shininess: 90, side: THREE.DoubleSide
           })));
         } else stRes.geom.dispose();
       }
@@ -2267,7 +2300,7 @@ button, select, input { font-family: inherit; color: inherit; }
     for (let i = 0; i < 3; i++) {
       state.vps[i] = { idx: i, sliceIdx: 0, scale: 1, panX: 0, panY: 0, cursorVal: null, cursorMm: null, measurements: {} };
       const c = document.getElementById("canvas" + i);
-      if (c) { const ctx = c.getContext("2d"); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, c.width, c.height); }
+      if (c) { const ctx = c.getContext("2d"); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, c.width, c.height); }
       ["TL", "TR", "BL", "BR"].forEach(k => {
         const el = document.getElementById("hud" + i + k);
         if (el) el.innerHTML = "";
@@ -2728,6 +2761,13 @@ button, select, input { font-family: inherit; color: inherit; }
       syncAllViewports();
     };
 
+    document.getElementById("btnSharpen").onclick = e => {
+      state.sharpen = !state.sharpen;
+      e.currentTarget.classList.toggle("active", state.sharpen);
+      syncAllViewports();
+      showToast(state.sharpen ? "HD-резкость включена" : "Оригинальные сырые пиксели (без фильтра)");
+    };
+
     document.getElementById("btnInvert").onclick = e => {
       state.invert = !state.invert;
       e.currentTarget.classList.toggle("active", state.invert);
@@ -2757,10 +2797,17 @@ button, select, input { font-family: inherit; color: inherit; }
       syncAllViewports();
     };
 
-    document.getElementById("btnLowRam").onclick = e => {
+    document.getElementById("btnLowRam").onclick = async e => {
       state.lowRamMode = !state.lowRamMode;
       e.currentTarget.classList.toggle("active", state.lowRamMode);
-      showToast(state.lowRamMode ? "Eco-RAM активен (оптимизация для слабых ПК)" : "Режим полного буфера ОЗУ");
+      if (threeCtx) threeCtx.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, state.lowRamMode ? 1.25 : 2));
+      const cur = state.seriesList[state.activeSeriesIdx];
+      if (cur && (state.layout === "mpr" || state.layout === "3d")) {
+        await ensureSeriesVolume(cur);
+        if (state.layout === "3d") await rebuild3DScene();
+        else syncAllViewports();
+      }
+      showToast(state.lowRamMode ? "Eco-RAM включён (экономия ОЗУ)" : "HD-режим: полное разрешение 512×512");
     };
 
     document.getElementById("btnAnon").onclick = e => {
